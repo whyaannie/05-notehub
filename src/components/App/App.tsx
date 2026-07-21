@@ -22,36 +22,31 @@ export default function App() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["notes", page, search],
     queryFn: () =>
-  fetchNotes({
-    page,
-    search,
-  }),
+      fetchNotes({
+        page,
+        search,
+      }),
   });
 
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
-        <SearchBox
-          value={search}
-          onChange={debouncedSearch}
-        />
+        <SearchBox value={search} onChange={debouncedSearch} />
 
         {data && data.totalPages > 1 && (
           <Pagination
-            pageCount={data.totalPages}
-            currentPage={page}
-            onPageChange={setPage}
-          />
+    totalPages={data.totalPages}
+    currentPage={page}
+    onPageChange={setPage}
+/>
         )}
 
-        <button className={css.button}>
-          Delete
-        </button>
+        <button className={css.button}>Create note +</button>
       </header>
 
       {isLoading && <p>Loading...</p>}
 
-      {error && <p>Error...</p>}
+      {error && <p>There was an error. Please try again.</p>}
 
       {data && data.notes.length > 0 && (
         <NoteList notes={data.notes} />
