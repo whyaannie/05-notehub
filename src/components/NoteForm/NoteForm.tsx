@@ -3,6 +3,7 @@ import * as Yup from "yup";
 import css from "./NoteForm.module.css";
 import { createNote } from "../../services/noteService";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { NoteTag } from "../../types/note";
 
 const schema = Yup.object({
   title: Yup.string()
@@ -44,16 +45,24 @@ export default function NoteForm({
     },
   });
 
+      interface FormValues {
+  title: string;
+  content: string;
+  tag: NoteTag;
+}
+      const initialValues: FormValues = {
+  title: "",
+  content: "",
+  tag: "Todo",
+};
+
   return (
-    <Formik
-      initialValues={{
-        title: "",
-        content: "",
-        tag: "Todo",
-      }}
-      validationSchema={schema}
-      onSubmit={(values) => mutation.mutate(values)}
+  <Formik
+  initialValues={initialValues}
+  validationSchema={schema}
+  onSubmit={(values) => mutation.mutate(values)}
     >
+
       <Form className={css.form}>
         <div className={css.formGroup}>
           <label htmlFor="title">Title</label>
@@ -130,6 +139,6 @@ export default function NoteForm({
           </button>
         </div>
       </Form>
-    </Formik>
+      </Formik>
   );
 }

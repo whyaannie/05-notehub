@@ -5,6 +5,7 @@ export type NoteTag =
   | "Meeting"
   | "Shopping";
 
+
 export interface Note {
   id: string;
   title: string;
